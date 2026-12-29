@@ -1,0 +1,193 @@
+package com.ambget.app.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Transaction
+import androidx.room.Update
+import com.ambget.app.data.local.entity.CategoryEntity
+import com.ambget.app.data.local.entity.CompatibilityEntity
+import com.ambget.app.data.local.entity.ProductCompatibilityEntity
+import com.ambget.app.data.local.entity.ProductEntity
+import com.ambget.app.data.local.entity.ProductImageEntity
+import com.ambget.app.data.local.entity.ProductSpecEntity
+import com.ambget.app.data.local.model.ProductWithDetails
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface ProductDao {
+    @Query("SELECT * FROM products WHERE id = :productId")
+    fun getProductById(productId: Long): Flow<ProductEntity?>
+
+    @Transaction
+    @Query("SELECT * FROM products WHERE id = :productId")
+    fun getProductWithDetailsById(productId: Long): Flow<ProductWithDetails?>
+
+    @Transaction
+    @Query("SELECT * FROM products WHERE id = :productId")
+    suspend fun findProductWithDetailsById(productId: Long): ProductWithDetails?
+
+    @Query("SELECT * FROM products WHERE isRecommended = 1 ORDER BY createdAt DESC")
+    fun getRecommendedProducts(): Flow<List<ProductEntity>>
+
+    @Query("SELECT * FROM products ORDER BY createdAt DESC LIMIT :limit")
+    fun getLatestProducts(limit: Int): Flow<List<ProductEntity>>
+
+    @Query("SELECT * FROM categories ORDER BY id ASC")
+    fun getAllCategories(): Flow<List<CategoryEntity>>
+
+    @Query("SELECT * FROM categories WHERE id = :categoryId")
+    fun getCategoryById(categoryId: Long): Flow<CategoryEntity?>
+
+    @Query("SELECT * FROM compatibilities ORDER BY name ASC")
+    fun getAllCompatibilities(): Flow<List<CompatibilityEntity>>
+
+    @Query("""
+        SELECT DISTINCT p.* FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.id ASC
+    """)
+    fun getProductsFiltered(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductEntity>>
+
+    @Query("""
+        SELECT DISTINCT p.* FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.price ASC
+    """)
+    fun getProductsFilteredSortPriceAsc(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductEntity>>
+
+    @Query("""
+        SELECT DISTINCT p.* FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.price DESC
+    """)
+    fun getProductsFilteredSortPriceDesc(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductEntity>>
+
+    @Query("""
+        SELECT DISTINCT p.* FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.name ASC
+    """)
+    fun getProductsFilteredSortNameAsc(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductEntity>>
+
+    @Query("""
+        SELECT DISTINCT p.* FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.createdAt DESC
+    """)
+    fun getProductsFilteredSortNewest(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCategory(category: CategoryEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCategories(categories: List<CategoryEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProduct(product: ProductEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProducts(products: List<ProductEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProductImages(images: List<ProductImageEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProductSpecs(specs: List<ProductSpecEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCompatibility(compatibility: CompatibilityEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCompatibilities(compatibilities: List<CompatibilityEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertProductCompatibilities(productCompatibilities: List<ProductCompatibilityEntity>)
+
+    @Update
+    suspend fun updateProduct(product: ProductEntity)
+
+    @Query("UPDATE products SET stock = :newStock WHERE id = :productId")
+    suspend fun updateProductStock(productId: Long, newStock: Int)
+}
