@@ -30,10 +30,10 @@ interface OrderDao {
     @Query("SELECT * FROM order_items WHERE orderId = :orderId")
     fun getOrderItemsByOrderId(orderId: Long): Flow<List<OrderItemEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertOrder(order: OrderEntity): Long
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertOrderItems(items: List<OrderItemEntity>)
 
     @Transaction

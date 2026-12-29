@@ -12,18 +12,11 @@ import androidx.room.PrimaryKey
             entity = OrderEntity::class,
             parentColumns = ["id"],
             childColumns = ["orderId"],
-            onDelete = ForeignKey.CASCADE
-        ),
-        ForeignKey(
-            entity = ProductEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["productId"],
-            onDelete = ForeignKey.CASCADE
+            onDelete = ForeignKey.CASCADE,
         )
     ],
     indices = [
-        Index(value = ["orderId"]),
-        Index(value = ["productId"])
+        Index(value = ["orderId"])
     ]
 )
 data class OrderItemEntity(
