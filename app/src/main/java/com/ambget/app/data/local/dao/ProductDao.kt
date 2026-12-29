@@ -40,6 +40,9 @@ interface ProductDao {
     @Query("SELECT * FROM categories WHERE id = :categoryId")
     fun getCategoryById(categoryId: Long): Flow<CategoryEntity?>
 
+    @Query("SELECT COUNT(*) FROM categories")
+    suspend fun getCategoryCount(): Int
+
     @Query("SELECT * FROM compatibilities ORDER BY name ASC")
     fun getAllCompatibilities(): Flow<List<CompatibilityEntity>>
 
