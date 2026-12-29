@@ -1,0 +1,203 @@
+package com.ambget.app.ui.navigation
+
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
+import com.ambget.app.ui.feature.*
+
+@Composable
+fun AmbBottomBar(
+    navController: NavController,
+    currentRoute: String?,
+    modifier: Modifier = Modifier
+) {
+    NavigationBar(
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.primary
+    ) {
+        bottomNavItems.forEach { item ->
+            val selected = currentRoute == item.screen.route
+            NavigationBarItem(
+                icon = { Icon(item.icon, contentDescription = item.title) },
+                label = { Text(item.title) },
+                selected = selected,
+                onClick = {
+                    if (currentRoute != item.screen.route) {
+                        navController.navigate(item.screen.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.secondary,
+                    selectedTextColor = MaterialTheme.colorScheme.secondary,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    indicatorColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            )
+        }
+    }
+}
+
+@Composable
+fun AmbNavHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+) {
+    NavHost(
+        navController = navController,
+        startDestination = Screen.Splash.route,
+        modifier = modifier
+    ) {
+        composable(Screen.Splash.route) {
+            SplashScreen(
+                onNavigateToLogin = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(Screen.Splash.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(Screen.Login.route) {
+            LoginScreen(
+                onLoginSuccess = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                },
+                onNavigateToRegister = {
+                    navController.navigate(Screen.Register.route)
+                }
+            )
+        }
+        composable(Screen.Register.route) {
+            RegisterScreen(
+                onRegisterSuccess = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Login.route) { inclusive = true }
+                    }
+                },
+                onBackToLogin = {
+                    navController.popBackStack()
+                }
+            )
+        }
+        
+        // Bottom Nav destinations
+        composable(Screen.Home.route) {
+            HomeScreen(
+                onNavigateToSearch = { navController.navigate(Screen.Search.route) },
+                onNavigateToCategory = { navController.navigate(Screen.Category.route) },
+                onNavigateToCatalog = { catId, q -> navController.navigate(Screen.Catalog.createRoute(catId, q)) },
+                onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
+            )
+        }
+        composable(Screen.Category.route) {
+            CategoryScreen(
+                onSelectCategory = { catId -> navController.navigate(Screen.Catalog.createRoute(categoryId = catId)) }
+            )
+        }
+        composable(Screen.Wishlist.route) {
+            WishlistScreen(
+                onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
+            )
+        }
+        composable(Screen.Cart.route) {
+            CartScreen(
+                onNavigateToCheckout = { navController.navigate(Screen.Checkout.route) }
+            )
+        }
+        composable(Screen.Profile.route) {
+            ProfileScreen(
+                onNavigateToOrderHistory = { navController.navigate(Screen.OrderHistory.route) },
+                onLogout = {
+                    navController.navigate(Screen.Login.route) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        // Other screens
+        composable(Screen.Search.route) {
+            SearchScreen(
+                onSearch = { query -> navController.navigate(Screen.Catalog.createRoute(query = query)) }
+            )
+        }
+        composable(
+            route = Screen.Catalog.route,
+            arguments = listOf(
+                navArgument("categoryId") { type = NavType.StringType; nullable = true; defaultValue = null },
+                navArgument("query") { type = NavType.StringType; nullable = true; defaultValue = null }
+            )
+        ) { backStackEntry ->
+            val categoryId = backStackEntry.arguments?.getString("categoryId")
+            val query = backStackEntry.arguments?.getString("query")
+            CatalogScreen(
+                categoryId = categoryId,
+                query = query,
+                onNavigateToFilter = { navController.navigate(Screen.FilterSheet.route) },
+                onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
+            )
+        }
+        composable(Screen.FilterSheet.route) {
+            FilterBottomSheetScreen(
+                onApplyFilter = { navController.popBackStack() }
+            )
+        }
+        composable(
+            route = Screen.ProductDetail.route,
+            arguments = listOf(navArgument("productId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val productId = backStackEntry.arguments?.getString("productId") ?: "1"
+            ProductDetailScreen(
+                productId = productId,
+                onNavigateToCart = { navController.navigate(Screen.Cart.route) }
+            )
+        }
+        composable(Screen.Checkout.route) {
+            CheckoutScreen(
+                onConfirmCheckout = {
+                    navController.navigate(Screen.OrderConfirmation.route) {
+                        popUpTo(Screen.Checkout.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(Screen.OrderConfirmation.route) {
+            OrderConfirmationScreen(
+                onViewOrders = { navController.navigate(Screen.OrderHistory.route) },
+                onBackToHome = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Home.route) { inclusive = false }
+                    }
+                }
+            )
+        }
+        composable(Screen.OrderHistory.route) {
+            OrderHistoryScreen(
+                onNavigateToDetail = { orderId -> navController.navigate(Screen.OrderDetail.createRoute(orderId)) }
+            )
+        }
+        composable(
+            route = Screen.OrderDetail.route,
+            arguments = listOf(navArgument("orderId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val orderId = backStackEntry.arguments?.getString("orderId") ?: "1"
+            OrderDetailScreen(orderId = orderId)
+        }
+    }
+}

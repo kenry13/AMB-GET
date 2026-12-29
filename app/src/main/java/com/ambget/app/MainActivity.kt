@@ -7,10 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.ambget.app.ui.navigation.AmbBottomBar
+import com.ambget.app.ui.navigation.AmbNavHost
+import com.ambget.app.ui.navigation.Screen
 import com.ambget.app.ui.theme.AmbGetTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +22,34 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AmbGetTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                val navController = rememberNavController()
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val currentRoute = navBackStackEntry?.destination?.route
+
+                val bottomBarRoutes = listOf(
+                    Screen.Home.route,
+                    Screen.Category.route,
+                    Screen.Wishlist.route,
+                    Screen.Cart.route,
+                    Screen.Profile.route
+                )
+
+                val showBottomBar = currentRoute in bottomBarRoutes
+
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    bottomBar = {
+                        if (showBottomBar) {
+                            AmbBottomBar(navController = navController, currentRoute = currentRoute)
+                        }
+                    }
+                ) { innerPadding ->
+                    AmbNavHost(
+                        navController = navController,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    AmbGetTheme {
-        Greeting("Android")
     }
 }
