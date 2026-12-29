@@ -37,3 +37,7 @@ Ringkasan arsitektur, aturan kode, dan alur Git untuk proyek **AMB`GET** (Aplika
 - **Pull Request:** 
   - Buat PR dari `feature/*` ke `dev`.
   - Minimal memerlukan 1 review dari anggota tim sebelum merge.
+
+## 4. Prioritas Dokumen & Desain
+- Baca `prd/` dan `design-system.md` sebelum coding.
+- Jika skill atau mockup bertentangan dengan `prd/` atau `design-system.md`, ikuti dokumen proyek.
