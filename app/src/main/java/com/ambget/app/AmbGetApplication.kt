@@ -1,9 +1,9 @@
 package com.ambget.app
 
 import android.app.Application
-import androidx.room.Room
-import com.ambget.app.data.local.AmbGetDatabase
 import com.ambget.app.data.local.DatabaseSeeder
+import com.ambget.app.di.AppContainer
+import com.ambget.app.di.DefaultAppContainer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -13,18 +13,13 @@ class AmbGetApplication : Application() {
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    val database: AmbGetDatabase by lazy {
-        Room.databaseBuilder(
-            applicationContext,
-            AmbGetDatabase::class.java,
-            "ambget.db",
-        ).build()
-    }
+    lateinit var container: AppContainer
 
     override fun onCreate() {
         super.onCreate()
+        container = DefaultAppContainer(this)
         applicationScope.launch {
-            DatabaseSeeder.seedIfEmpty(database)
+            DatabaseSeeder.seedIfEmpty(container.database)
         }
     }
 }
