@@ -18,15 +18,15 @@ object DatabaseSeeder {
                 return@withTransaction
             }
 
-            // 1. Categories (7 categories)
+            // 1. Categories (ID 1-7)
             val categories = listOf(
-                CategoryEntity(id = 1, name = "Casing & Cover", iconName = "ic_casing"),
-                CategoryEntity(id = 2, name = "Charger & Adaptor", iconName = "ic_charger"),
-                CategoryEntity(id = 3, name = "Earphone & Audio", iconName = "ic_earphone"),
-                CategoryEntity(id = 4, name = "Holder & Stand", iconName = "ic_holder"),
-                CategoryEntity(id = 5, name = "Kabel Data", iconName = "ic_kabel"),
-                CategoryEntity(id = 6, name = "Powerbank", iconName = "ic_powerbank"),
-                CategoryEntity(id = 7, name = "Tempered Glass & Pelindung Layar", iconName = "ic_tempered_glass")
+                CategoryEntity(id = 1, name = "Charger & Adaptor", iconName = "ic_charger"),
+                CategoryEntity(id = 2, name = "Kabel Data", iconName = "ic_kabel"),
+                CategoryEntity(id = 3, name = "Earphone & Headset", iconName = "ic_earphone"),
+                CategoryEntity(id = 4, name = "Tempered Glass", iconName = "ic_tempered_glass"),
+                CategoryEntity(id = 5, name = "Casing", iconName = "ic_casing"),
+                CategoryEntity(id = 6, name = "Power Bank", iconName = "ic_powerbank"),
+                CategoryEntity(id = 7, name = "Holder HP", iconName = "ic_holder"),
             )
             productDao.insertCategories(categories)
 
@@ -66,10 +66,10 @@ object DatabaseSeeder {
             )
 
             val seedProducts = listOf(
-                // Category 1: Casing & Cover (4 products)
+                // Category 5: Casing (Products 1..4) -> categoryId = 5
                 ProductSeedData(
                     id = 1,
-                    categoryId = 1,
+                    categoryId = 5,
                     name = "Case Silicone Premium iPhone 15",
                     brand = "Spigen",
                     description = "Case silikon lembut dengan pelindung kamera ekstra dan lapisan microfiber halus di bagian dalam.",
@@ -78,11 +78,11 @@ object DatabaseSeeder {
                     isRecommended = true,
                     assetName = "produk_casing",
                     specs = listOf("Bahan" to "Silikon TPU & Microfiber", "Warna" to "Hitam", "Garansi" to "6 Bulan"),
-                    compatibilityIds = listOf(2, 6)
+                    compatibilityIds = listOf(1, 6)
                 ),
                 ProductSeedData(
                     id = 2,
-                    categoryId = 1,
+                    categoryId = 5,
                     name = "Clear Case Anti-Drop Galaxy S24",
                     brand = "Ringke",
                     description = "Casing transparan dengan perlindungan sudut bermaterial TPU lentur dan PC keras anti gores.",
@@ -95,12 +95,12 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 3,
-                    categoryId = 1,
+                    categoryId = 5,
                     name = "Magnetic Armor MagSafe Case",
                     brand = "ESR",
                     description = "Case MagSafe tahan banting dengan ring magnetik kuat N52M untuk pengisian daya nirkabel.",
                     price = 189000L,
-                    stock = 0, // Stock 0
+                    stock = 0,
                     isRecommended = true,
                     assetName = "produk_casing",
                     specs = listOf("Bahan" to "Akrilik & Bumper TPU", "Fitur" to "MagSafe Compatible", "Warna" to "Transparan"),
@@ -108,7 +108,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 4,
-                    categoryId = 1,
+                    categoryId = 5,
                     name = "Shockproof Matte Case Redmi Note 13",
                     brand = "Nillkin",
                     description = "Casing dengan permukaan matte presisi tinggi yang nyaman digenggam dan bebas sidik jari.",
@@ -120,10 +120,10 @@ object DatabaseSeeder {
                     compatibilityIds = listOf(1, 9)
                 ),
 
-                // Category 2: Charger & Adaptor (4 products)
+                // Category 1: Charger & Adaptor (Products 5..8) -> categoryId = 1
                 ProductSeedData(
                     id = 5,
-                    categoryId = 2,
+                    categoryId = 1,
                     name = "GaN Charger Fast Charging 65W Dual Port",
                     brand = "Anker",
                     description = "Adaptor charger ringkas teknologi GaN3 dengan port USB-C PD dan USB-A PowerIQ 3.0.",
@@ -136,7 +136,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 6,
-                    categoryId = 2,
+                    categoryId = 1,
                     name = "Adaptor Charge 20W PD Type-C",
                     brand = "Aukey",
                     description = "Kepala charger Power Delivery 20W ultra kecil khusus pengisian cepat smartphone iOS & Android.",
@@ -149,7 +149,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 7,
-                    categoryId = 2,
+                    categoryId = 1,
                     name = "MagSafe Wireless Charger 15W",
                     brand = "Baseus",
                     description = "Pad pengisi daya nirkabel magnetik 15W ultra tipis dengan kabel Type-C terintegrasi.",
@@ -162,7 +162,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 8,
-                    categoryId = 2,
+                    categoryId = 1,
                     name = "Fast Charger 25W Super Fast Charging",
                     brand = "Samsung",
                     description = "Adaptor resmi pengisian super cepat 25W Type-C Power Delivery 3.0 PPS.",
@@ -174,7 +174,7 @@ object DatabaseSeeder {
                     compatibilityIds = listOf(1, 7, 8)
                 ),
 
-                // Category 3: Earphone & Audio (4 products)
+                // Category 3: Earphone & Headset (Products 9..12) -> categoryId = 3
                 ProductSeedData(
                     id = 9,
                     categoryId = 3,
@@ -228,10 +228,10 @@ object DatabaseSeeder {
                     compatibilityIds = listOf(10)
                 ),
 
-                // Category 4: Holder & Stand (3 products)
+                // Category 7: Holder HP (Products 13..15) -> categoryId = 7
                 ProductSeedData(
                     id = 13,
-                    categoryId = 4,
+                    categoryId = 7,
                     name = "Holder HP Mobil Magnetic Air Vent",
                     brand = "Baseus",
                     description = "Holder smartphone mobil dipasang pada ventilasi AC dengan 6 magnet Neodymium N52 sangat kokoh.",
@@ -244,7 +244,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 14,
-                    categoryId = 4,
+                    categoryId = 7,
                     name = "Stand HP Meja Alumunium Foldable",
                     brand = "UGREEN",
                     description = "Dudukan ponsel & tablet meja berbahan aluminium padat yang bisa dilipat dan diatur sudut pandangnya.",
@@ -257,7 +257,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 15,
-                    categoryId = 4,
+                    categoryId = 7,
                     name = "Holder Motor Waterproof Stang",
                     brand = "GUB",
                     description = "Holder smartphone sepeda motor tahan air hujan IPX6 dengan layar sentuh mika TPU sensitif.",
@@ -269,10 +269,10 @@ object DatabaseSeeder {
                     compatibilityIds = listOf(10)
                 ),
 
-                // Category 5: Kabel Data (3 products)
+                // Category 2: Kabel Data (Products 16..18) -> categoryId = 2
                 ProductSeedData(
                     id = 16,
-                    categoryId = 5,
+                    categoryId = 2,
                     name = "Kabel Data Braided Type-C to Type-C 100W",
                     brand = "UGREEN",
                     description = "Kabel nilon jalinan kuat tahan tekukan support Power Delivery 100W/5A dan kecepatan data 480Mbps.",
@@ -285,7 +285,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 17,
-                    categoryId = 5,
+                    categoryId = 2,
                     name = "Kabel Data Type-C to Lightning Fast Charge",
                     brand = "Anker",
                     description = "Kabel pengisian cepat bersertifikasi MFi untuk iPhone dengan daya tahan lebih dari 12.000 kali tekukan.",
@@ -298,7 +298,7 @@ object DatabaseSeeder {
                 ),
                 ProductSeedData(
                     id = 18,
-                    categoryId = 5,
+                    categoryId = 2,
                     name = "Kabel Data 3 in 1 Multi Charger",
                     brand = "Baseus",
                     description = "Kabel 3 cabang (Type-C, Lightning, Micro USB) untuk mengisi daya 3 perangkat sekaligus secara efisien.",
@@ -310,7 +310,7 @@ object DatabaseSeeder {
                     compatibilityIds = listOf(1, 2, 3, 10)
                 ),
 
-                // Category 6: Powerbank (3 products)
+                // Category 6: Power Bank (Products 19..21) -> categoryId = 6
                 ProductSeedData(
                     id = 19,
                     categoryId = 6,
@@ -351,10 +351,10 @@ object DatabaseSeeder {
                     compatibilityIds = listOf(1, 2, 3, 10)
                 ),
 
-                // Category 7: Tempered Glass & Pelindung Layar (3 products)
+                // Category 4: Tempered Glass (Products 22..24) -> categoryId = 4
                 ProductSeedData(
                     id = 22,
-                    categoryId = 7,
+                    categoryId = 4,
                     name = "Tempered Glass Full Cover 9H iPhone 15",
                     brand = "Spigen AlignMaster",
                     description = "Pelindung layar kaca tempered kekerasan 9H dilapisi oleophobic anti minyak lengkap dengan tray pemasangan.",
@@ -363,11 +363,11 @@ object DatabaseSeeder {
                     isRecommended = false,
                     assetName = "produk_tempered_glass",
                     specs = listOf("Kekerasan" to "9H Hardness", "Lapisan" to "Oleophobic Anti-Fingerprint", "Kemasan" to "Isi 2 Pcs"),
-                    compatibilityIds = listOf(6)
+                    compatibilityIds = listOf(1, 6)
                 ),
                 ProductSeedData(
                     id = 23,
-                    categoryId = 7,
+                    categoryId = 4,
                     name = "Tempered Glass Privacy Anti-Spy Galaxy S24",
                     brand = "Nillkin",
                     description = "Kaca pelindung anti intip (privacy screen filter) menjaga layar tetap terlihat jelas dari depan tetapi gelap dari samping.",
@@ -376,11 +376,11 @@ object DatabaseSeeder {
                     isRecommended = true,
                     assetName = "produk_tempered_glass",
                     specs = listOf("Tipe" to "Privacy Filter 28 Derajat", "Kekerasan" to "9H Tempered Glass", "Fitur" to "Case Friendly"),
-                    compatibilityIds = listOf(7)
+                    compatibilityIds = listOf(1, 7)
                 ),
                 ProductSeedData(
                     id = 24,
-                    categoryId = 7,
+                    categoryId = 4,
                     name = "Hydrogel Screen Protector Full Curved",
                     brand = "Ringke",
                     description = "Pelindung layar hydrogel fleksibel bening yang melapisi hingga lengkungan tepi layar dengan kemampuan self-healing.",
@@ -389,11 +389,13 @@ object DatabaseSeeder {
                     isRecommended = false,
                     assetName = "produk_tempered_glass",
                     specs = listOf("Material" to "TPU Hydrogel Film", "Fitur" to "Self-Healing Goresan", "Ketebalan" to "0.15mm Ultra Thin"),
-                    compatibilityIds = listOf(8, 9, 10)
+                    compatibilityIds = listOf(1, 8, 9, 10)
                 )
             )
 
-            for (p in seedProducts) {
+            for ((index, p) in seedProducts.withIndex()) {
+                val productCreatedAt = now - ((seedProducts.size - index) * 3_600_000L)
+
                 val productEntity = ProductEntity(
                     id = p.id,
                     categoryId = p.categoryId,
@@ -402,7 +404,7 @@ object DatabaseSeeder {
                     description = p.description,
                     price = p.price,
                     stock = p.stock,
-                    createdAt = now,
+                    createdAt = productCreatedAt,
                     isRecommended = p.isRecommended
                 )
                 productDao.insertProduct(productEntity)
