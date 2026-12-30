@@ -10,8 +10,11 @@ import com.ambget.app.data.repository.ProductRepository
 import com.ambget.app.data.repository.SearchRepository
 import com.ambget.app.data.repository.UserRepository
 
+import com.ambget.app.data.session.SessionManager
+
 interface AppContainer {
     val database: AmbGetDatabase
+    val sessionManager: SessionManager
     val userRepository: UserRepository
     val productRepository: ProductRepository
     val favoriteRepository: FavoriteRepository
@@ -27,6 +30,10 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
             AmbGetDatabase::class.java,
             "ambget.db",
         ).build()
+    }
+
+    override val sessionManager: SessionManager by lazy {
+        SessionManager(context.applicationContext)
     }
 
     override val userRepository: UserRepository by lazy {

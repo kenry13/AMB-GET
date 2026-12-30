@@ -11,6 +11,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.ambget.app.ui.feature.*
+import com.ambget.app.ui.feature.auth.LoginScreen
+import com.ambget.app.ui.feature.auth.RegisterScreen
+import com.ambget.app.ui.feature.auth.SplashScreen
+import com.ambget.app.ui.feature.profile.ProfileScreen
 
 @Composable
 fun AmbBottomBar(
@@ -64,6 +68,11 @@ fun AmbNavHost(
     ) {
         composable(Screen.Splash.route) {
             SplashScreen(
+                onNavigateToHome = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Splash.route) { inclusive = true }
+                    }
+                },
                 onNavigateToLogin = {
                     navController.navigate(Screen.Login.route) {
                         popUpTo(Screen.Splash.route) { inclusive = true }
@@ -71,7 +80,8 @@ fun AmbNavHost(
                 }
             )
         }
-        composable(Screen.Login.route) {
+        composable(Screen.Login.route) { backStackEntry ->
+            val registerSuccessMsg = backStackEntry.savedStateHandle.remove<String>("register_success_msg")
             LoginScreen(
                 onLoginSuccess = {
                     navController.navigate(Screen.Home.route) {
@@ -80,22 +90,24 @@ fun AmbNavHost(
                 },
                 onNavigateToRegister = {
                     navController.navigate(Screen.Register.route)
-                }
+                },
+                registerSuccessMessage = registerSuccessMsg
             )
         }
         composable(Screen.Register.route) {
             RegisterScreen(
-                onRegisterSuccess = {
-                    navController.navigate(Screen.Home.route) {
-                        popUpTo(Screen.Login.route) { inclusive = true }
-                    }
+                onRegisterSuccess = { successMsg ->
+                    navController.previousBackStackEntry
+                        ?.savedStateHandle
+                        ?.set("register_success_msg", successMsg)
+                    navController.popBackStack()
                 },
                 onBackToLogin = {
                     navController.popBackStack()
                 }
             )
         }
-        
+
         // Bottom Nav destinations
         composable(Screen.Home.route) {
             HomeScreen(

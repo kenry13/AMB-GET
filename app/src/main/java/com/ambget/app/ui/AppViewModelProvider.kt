@@ -1,0 +1,42 @@
+package com.ambget.app.ui
+
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.CreationExtras
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.ambget.app.AmbGetApplication
+import com.ambget.app.ui.feature.auth.LoginViewModel
+import com.ambget.app.ui.feature.auth.RegisterViewModel
+import com.ambget.app.ui.feature.auth.SplashViewModel
+import com.ambget.app.ui.feature.profile.ProfileViewModel
+
+object AppViewModelProvider {
+    val Factory: ViewModelProvider.Factory = viewModelFactory {
+        initializer {
+            SplashViewModel(
+                sessionManager = ambGetApplication().container.sessionManager,
+                userRepository = ambGetApplication().container.userRepository
+            )
+        }
+        initializer {
+            LoginViewModel(
+                sessionManager = ambGetApplication().container.sessionManager,
+                userRepository = ambGetApplication().container.userRepository
+            )
+        }
+        initializer {
+            RegisterViewModel(
+                userRepository = ambGetApplication().container.userRepository
+            )
+        }
+        initializer {
+            ProfileViewModel(
+                sessionManager = ambGetApplication().container.sessionManager,
+                userRepository = ambGetApplication().container.userRepository
+            )
+        }
+    }
+}
+
+fun CreationExtras.ambGetApplication(): AmbGetApplication =
+    (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AmbGetApplication)

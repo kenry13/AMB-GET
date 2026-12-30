@@ -8,70 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.ambget.app.ui.components.AmbPrimaryButton
 import com.ambget.app.ui.components.AmbOutlinedButton
-import kotlinx.coroutines.delay
-
-@Composable
-fun SplashScreen(onNavigateToLogin: () -> Unit) {
-    LaunchedEffect(Unit) {
-        delay(1500)
-        onNavigateToLogin()
-    }
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.primary) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = "AMB`GET",
-                style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.secondary
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "P-01: Splash Screen",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-            Spacer(modifier = Modifier.height(24.dp))
-            AmbPrimaryButton(text = "Lanjut ke Login", onClick = onNavigateToLogin)
-        }
-    }
-}
-
-@Composable
-fun LoginScreen(onLoginSuccess: () -> Unit, onNavigateToRegister: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-02: Login", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Masuk (Simulasi)", onClick = onLoginSuccess, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(12.dp))
-            AmbOutlinedButton(text = "Belum punya akun? Daftar", onClick = onNavigateToRegister, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
-
-@Composable
-fun RegisterScreen(onRegisterSuccess: () -> Unit, onBackToLogin: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-03: Registrasi", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Daftar & Masuk", onClick = onRegisterSuccess, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(12.dp))
-            AmbOutlinedButton(text = "Sudah punya akun? Login", onClick = onBackToLogin, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
 
 @Composable
 fun HomeScreen(
@@ -256,23 +192,6 @@ fun OrderHistoryScreen(onNavigateToDetail: (String) -> Unit) {
             Text(text = "P-14: Riwayat Pesanan", style = MaterialTheme.typography.headlineMedium)
             Spacer(modifier = Modifier.height(16.dp))
             AmbPrimaryButton(text = "Lihat Rincian Pesanan #ORD-999 (P-16)", onClick = { onNavigateToDetail("ORD-999") }, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
-
-@Composable
-fun ProfileScreen(onNavigateToOrderHistory: () -> Unit, onLogout: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-15: Profil Pengguna", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Riwayat Pesanan (P-14)", onClick = onNavigateToOrderHistory, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(8.dp))
-            AmbOutlinedButton(text = "Keluar (Logout)", onClick = onLogout, modifier = Modifier.fillMaxWidth())
         }
     }
 }
