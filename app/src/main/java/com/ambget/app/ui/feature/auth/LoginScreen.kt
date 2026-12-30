@@ -1,8 +1,11 @@
 package com.ambget.app.ui.feature.auth
 
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +17,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -27,6 +33,7 @@ import com.ambget.app.ui.AppViewModelProvider
 import com.ambget.app.ui.components.AmbPrimaryButton
 import com.ambget.app.ui.theme.TextSecondary
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
@@ -35,6 +42,35 @@ fun LoginScreen(
     viewModel: LoginViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val focusManager = LocalFocusManager.current
+
+    val isKeyboardOpen = WindowInsets.isImeVisible
+
+    val logoBoxSize by animateDpAsState(
+        targetValue = if (isKeyboardOpen) 60.dp else 100.dp,
+        animationSpec = tween(durationMillis = 300),
+        label = "logoBoxSize"
+    )
+    val logoImageSize by animateDpAsState(
+        targetValue = if (isKeyboardOpen) 40.dp else 72.dp,
+        animationSpec = tween(durationMillis = 300),
+        label = "logoImageSize"
+    )
+    val logoCornerRadius by animateDpAsState(
+        targetValue = if (isKeyboardOpen) 14.dp else 24.dp,
+        animationSpec = tween(durationMillis = 300),
+        label = "logoCornerRadius"
+    )
+    val topSpacerHeight by animateDpAsState(
+        targetValue = if (isKeyboardOpen) 8.dp else 24.dp,
+        animationSpec = tween(durationMillis = 300),
+        label = "topSpacerHeight"
+    )
+    val headerSpacerHeight by animateDpAsState(
+        targetValue = if (isKeyboardOpen) 12.dp else 28.dp,
+        animationSpec = tween(durationMillis = 300),
+        label = "headerSpacerHeight"
+    )
 
     LaunchedEffect(registerSuccessMessage) {
         if (!registerSuccessMessage.isNullOrBlank()) {
@@ -51,7 +87,11 @@ fun LoginScreen(
     }
 
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                detectTapGestures(onTap = { focusManager.clearFocus() })
+            },
         color = MaterialTheme.colorScheme.background
     ) {
         Box(
@@ -61,25 +101,26 @@ fun LoginScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp, vertical = 32.dp),
+                    .padding(horizontal = 24.dp, vertical = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     modifier = Modifier
-                        .size(100.dp)
-                        .clip(RoundedCornerShape(24.dp))
+                        .size(logoBoxSize)
+                        .clip(RoundedCornerShape(logoCornerRadius))
                         .background(MaterialTheme.colorScheme.primary),
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.logo_ambget),
                         contentDescription = "Logo AMB`GET",
-                        modifier = Modifier.size(72.dp)
+                        modifier = Modifier.size(logoImageSize)
                     )
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(topSpacerHeight))
 
                 Text(
                     text = "Masuk ke Akun",
@@ -95,7 +136,7 @@ fun LoginScreen(
                     color = TextSecondary
                 )
 
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(headerSpacerHeight))
 
                 if (uiState.errorMessage != null) {
                     Surface(
@@ -148,6 +189,9 @@ fun LoginScreen(
                             keyboardType = KeyboardType.Email,
                             imeAction = ImeAction.Next
                         ),
+                        keyboardActions = KeyboardActions(
+                            onNext = { focusManager.moveFocus(FocusDirection.Down) }
+                        ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -183,22 +227,30 @@ fun LoginScreen(
                             keyboardType = KeyboardType.Password,
                             imeAction = ImeAction.Done
                         ),
-                        keyboardActions = KeyboardActions(onDone = { viewModel.login() }),
+                        keyboardActions = KeyboardActions(
+                            onDone = {
+                                focusManager.clearFocus()
+                                viewModel.login()
+                            }
+                        ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
 
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
                 AmbPrimaryButton(
                     text = if (uiState.isLoading) "Memproses..." else "MASUK",
-                    onClick = viewModel::login,
+                    onClick = {
+                        focusManager.clearFocus()
+                        viewModel.login()
+                    },
                     enabled = !uiState.isLoading,
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically
