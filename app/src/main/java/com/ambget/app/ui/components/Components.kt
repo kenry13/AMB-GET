@@ -29,6 +29,32 @@ fun formatRupiah(amount: Long): String {
     return "Rp ${formatter.format(amount)}"
 }
 
+fun getProductImageRes(assetName: String?): Int {
+    return when (assetName) {
+        "produk_casing" -> R.drawable.produk_casing
+        "produk_charger" -> R.drawable.produk_charger
+        "produk_earphone" -> R.drawable.produk_earphone
+        "produk_holder" -> R.drawable.produk_holder
+        "produk_kabel_data" -> R.drawable.produk_kabel_data
+        "produk_power_bank" -> R.drawable.produk_power_bank
+        "produk_tempered_glass" -> R.drawable.produk_tempered_glass
+        else -> R.drawable.ic_launcher_foreground
+    }
+}
+
+fun getCategoryIconRes(iconName: String?): Int {
+    return when (iconName) {
+        "ic_charger" -> R.drawable.ic_charger
+        "ic_kabel" -> R.drawable.ic_kabel
+        "ic_earphone" -> R.drawable.ic_earphone
+        "ic_tempered_glass" -> R.drawable.ic_tempered_glass
+        "ic_casing" -> R.drawable.ic_casing
+        "ic_powerbank" -> R.drawable.ic_powerbank
+        "ic_holder" -> R.drawable.ic_holder
+        else -> R.drawable.ic_launcher_foreground
+    }
+}
+
 @Composable
 fun AmbPrimaryButton(
     text: String,

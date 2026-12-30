@@ -9,46 +9,7 @@ import androidx.compose.ui.unit.dp
 import com.ambget.app.ui.components.AmbPrimaryButton
 import com.ambget.app.ui.components.AmbOutlinedButton
 
-@Composable
-fun HomeScreen(
-    onNavigateToSearch: () -> Unit,
-    onNavigateToCategory: () -> Unit,
-    onNavigateToCatalog: (String?, String?) -> Unit,
-    onNavigateToDetail: (String) -> Unit
-) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-04: Beranda", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Cari Produk (P-06)", onClick = onNavigateToSearch, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(8.dp))
-            AmbOutlinedButton(text = "Buka Kategori (P-05)", onClick = onNavigateToCategory, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(8.dp))
-            AmbOutlinedButton(text = "Lihat Katalog (P-07)", onClick = { onNavigateToCatalog(null, null) }, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(8.dp))
-            AmbOutlinedButton(text = "Detail Produk 1 (P-09)", onClick = { onNavigateToDetail("1") }, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
 
-@Composable
-fun CategoryScreen(onSelectCategory: (String) -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-05: Kategori", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Pilih Kategori: Charger", onClick = { onSelectCategory("charger") }, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
 
 @Composable
 fun SearchScreen(onSearch: (String) -> Unit) {
