@@ -5,6 +5,7 @@ import com.ambget.app.data.local.entity.CategoryEntity
 import com.ambget.app.data.local.entity.CompatibilityEntity
 import com.ambget.app.data.local.entity.ProductEntity
 import com.ambget.app.data.local.model.ProductWithDetails
+import com.ambget.app.data.local.model.ProductWithPrimaryImage
 import kotlinx.coroutines.flow.Flow
 
 class ProductRepository(private val productDao: ProductDao) {
@@ -18,7 +19,13 @@ class ProductRepository(private val productDao: ProductDao) {
 
     fun getRecommendedProducts(): Flow<List<ProductEntity>> = productDao.getRecommendedProducts()
 
+    fun getRecommendedProductsWithImage(): Flow<List<ProductWithPrimaryImage>> =
+        productDao.getRecommendedProductsWithImage()
+
     fun getLatestProducts(limit: Int = 10): Flow<List<ProductEntity>> = productDao.getLatestProducts(limit)
+
+    fun getLatestProductsWithImage(limit: Int = 10): Flow<List<ProductWithPrimaryImage>> =
+        productDao.getLatestProductsWithImage(limit)
 
     fun getAllCategories(): Flow<List<CategoryEntity>> = productDao.getAllCategories()
 

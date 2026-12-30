@@ -17,6 +17,8 @@ import com.ambget.app.ui.feature.*
 import com.ambget.app.ui.feature.auth.LoginScreen
 import com.ambget.app.ui.feature.auth.RegisterScreen
 import com.ambget.app.ui.feature.auth.SplashScreen
+import com.ambget.app.ui.feature.category.CategoryScreen
+import com.ambget.app.ui.feature.home.HomeScreen
 import com.ambget.app.ui.feature.profile.ProfileScreen
 
 @Composable
@@ -121,7 +123,8 @@ fun AmbNavHost(
                 onNavigateToSearch = { navController.navigate(Screen.Search.route) },
                 onNavigateToCategory = { navController.navigate(Screen.Category.route) },
                 onNavigateToCatalog = { catId, q -> navController.navigate(Screen.Catalog.createRoute(catId, q)) },
-                onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
+                onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) },
+                onNavigateToCart = { navController.navigate(Screen.Cart.route) }
             )
         }
         composable(Screen.Category.route) {

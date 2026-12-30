@@ -13,6 +13,7 @@ import com.ambget.app.data.local.entity.ProductEntity
 import com.ambget.app.data.local.entity.ProductImageEntity
 import com.ambget.app.data.local.entity.ProductSpecEntity
 import com.ambget.app.data.local.model.ProductWithDetails
+import com.ambget.app.data.local.model.ProductWithPrimaryImage
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -31,8 +32,34 @@ interface ProductDao {
     @Query("SELECT * FROM products WHERE isRecommended = 1 ORDER BY createdAt DESC")
     fun getRecommendedProducts(): Flow<List<ProductEntity>>
 
+    @Query("""
+        SELECT p.*, (
+            SELECT pi.assetName FROM product_images pi 
+            WHERE pi.productId = p.id 
+            ORDER BY pi.sortOrder ASC 
+            LIMIT 1
+        ) AS assetName
+        FROM products p
+        WHERE p.isRecommended = 1 
+        ORDER BY p.createdAt DESC
+    """)
+    fun getRecommendedProductsWithImage(): Flow<List<ProductWithPrimaryImage>>
+
     @Query("SELECT * FROM products ORDER BY createdAt DESC LIMIT :limit")
     fun getLatestProducts(limit: Int): Flow<List<ProductEntity>>
+
+    @Query("""
+        SELECT p.*, (
+            SELECT pi.assetName FROM product_images pi 
+            WHERE pi.productId = p.id 
+            ORDER BY pi.sortOrder ASC 
+            LIMIT 1
+        ) AS assetName
+        FROM products p
+        ORDER BY p.createdAt DESC 
+        LIMIT :limit
+    """)
+    fun getLatestProductsWithImage(limit: Int): Flow<List<ProductWithPrimaryImage>>
 
     @Query("SELECT * FROM categories ORDER BY id ASC")
     fun getAllCategories(): Flow<List<CategoryEntity>>

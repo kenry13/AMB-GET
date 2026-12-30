@@ -8,6 +8,8 @@ import com.ambget.app.AmbGetApplication
 import com.ambget.app.ui.feature.auth.LoginViewModel
 import com.ambget.app.ui.feature.auth.RegisterViewModel
 import com.ambget.app.ui.feature.auth.SplashViewModel
+import com.ambget.app.ui.feature.category.CategoryViewModel
+import com.ambget.app.ui.feature.home.HomeViewModel
 import com.ambget.app.ui.feature.profile.ProfileViewModel
 
 object AppViewModelProvider {
@@ -33,6 +35,18 @@ object AppViewModelProvider {
             ProfileViewModel(
                 sessionManager = ambGetApplication().container.sessionManager,
                 userRepository = ambGetApplication().container.userRepository
+            )
+        }
+        initializer {
+            HomeViewModel(
+                productRepository = ambGetApplication().container.productRepository,
+                favoriteRepository = ambGetApplication().container.favoriteRepository,
+                sessionManager = ambGetApplication().container.sessionManager
+            )
+        }
+        initializer {
+            CategoryViewModel(
+                productRepository = ambGetApplication().container.productRepository
             )
         }
     }
