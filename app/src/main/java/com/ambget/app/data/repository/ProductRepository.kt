@@ -69,4 +69,7 @@ class ProductRepository(private val productDao: ProductDao) {
 
     suspend fun updateProductStock(productId: Long, newStock: Int) =
         productDao.updateProductStock(productId, newStock)
+
+    suspend fun getPrimaryImageForProduct(productId: Long): String? =
+        productDao.getPrimaryImageForProduct(productId)
 }

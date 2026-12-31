@@ -16,6 +16,7 @@ import com.ambget.app.ui.feature.checkout.CheckoutViewModel
 import com.ambget.app.ui.feature.confirmation.OrderConfirmationViewModel
 import com.ambget.app.ui.feature.detail.ProductDetailViewModel
 import com.ambget.app.ui.feature.home.HomeViewModel
+import com.ambget.app.ui.feature.order.OrderDetailViewModel
 import com.ambget.app.ui.feature.order.OrderHistoryViewModel
 import com.ambget.app.ui.feature.profile.ProfileViewModel
 import com.ambget.app.ui.feature.search.SearchViewModel
@@ -113,6 +114,14 @@ object AppViewModelProvider {
             OrderHistoryViewModel(
                 orderRepository = ambGetApplication().container.orderRepository,
                 sessionManager = ambGetApplication().container.sessionManager
+            )
+        }
+        initializer {
+            OrderDetailViewModel(
+                orderRepository = ambGetApplication().container.orderRepository,
+                productRepository = ambGetApplication().container.productRepository,
+                sessionManager = ambGetApplication().container.sessionManager,
+                savedStateHandle = createSavedStateHandle()
             )
         }
     }
