@@ -29,6 +29,14 @@ interface ProductDao {
     @Query("SELECT * FROM products WHERE id = :productId")
     suspend fun findProductWithDetailsById(productId: Long): ProductWithDetails?
 
+    @Query("""
+        SELECT assetName FROM product_images 
+        WHERE productId = :productId 
+        ORDER BY sortOrder ASC 
+        LIMIT 1
+    """)
+    suspend fun getPrimaryImageForProduct(productId: Long): String?
+
     @Query("SELECT * FROM products WHERE isRecommended = 1 ORDER BY createdAt DESC")
     fun getRecommendedProducts(): Flow<List<ProductEntity>>
 

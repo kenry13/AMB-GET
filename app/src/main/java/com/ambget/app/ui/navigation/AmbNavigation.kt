@@ -15,7 +15,6 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.ambget.app.ui.feature.*
 import com.ambget.app.ui.feature.auth.LoginScreen
 import com.ambget.app.ui.feature.auth.RegisterScreen
 import com.ambget.app.ui.feature.auth.SplashScreen
@@ -30,6 +29,7 @@ import com.ambget.app.ui.feature.profile.ProfileScreen
 import com.ambget.app.ui.feature.order.OrderHistoryScreen
 import com.ambget.app.ui.feature.search.SearchScreen
 import com.ambget.app.ui.feature.wishlist.WishlistScreen
+import com.ambget.app.ui.feature.order.OrderDetailScreen
 
 @Composable
 fun AmbBottomBar(
@@ -294,7 +294,10 @@ fun AmbNavHost(
             arguments = listOf(navArgument("orderId") { type = NavType.StringType })
         ) { backStackEntry ->
             val orderId = backStackEntry.arguments?.getString("orderId") ?: "1"
-            OrderDetailScreen(orderId = orderId)
+            OrderDetailScreen(
+                orderId = orderId,
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }
