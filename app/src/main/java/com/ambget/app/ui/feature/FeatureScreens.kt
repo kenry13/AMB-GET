@@ -57,20 +57,6 @@ fun OrderConfirmationScreen(onViewOrders: () -> Unit, onBackToHome: () -> Unit) 
     }
 }
 
-@Composable
-fun WishlistScreen(onNavigateToDetail: (String) -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-13: Produk Favorit", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbOutlinedButton(text = "Detail Produk Favorit (P-09)", onClick = { onNavigateToDetail("55") }, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
 
 @Composable
 fun OrderHistoryScreen(onNavigateToDetail: (String) -> Unit) {

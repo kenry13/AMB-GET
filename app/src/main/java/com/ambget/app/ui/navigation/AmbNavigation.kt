@@ -25,6 +25,7 @@ import com.ambget.app.ui.feature.detail.ProductDetailScreen
 import com.ambget.app.ui.feature.home.HomeScreen
 import com.ambget.app.ui.feature.profile.ProfileScreen
 import com.ambget.app.ui.feature.search.SearchScreen
+import com.ambget.app.ui.feature.wishlist.WishlistScreen
 
 @Composable
 fun AmbBottomBar(
@@ -159,7 +160,12 @@ fun AmbNavHost(
             popExitTransition = { fadeOut(animationSpec = tween(200)) }
         ) {
             WishlistScreen(
-                onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
+                onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) },
+                onNavigateToHome = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Home.route) { inclusive = false }
+                    }
+                }
             )
         }
         composable(
