@@ -9,13 +9,16 @@ class SearchRepository(private val searchHistoryDao: SearchHistoryDao) {
         searchHistoryDao.getSearchHistoryByUserId(userId, limit)
 
     suspend fun addSearchHistory(userId: Long, keyword: String) {
-        if (keyword.isBlank()) return
+        val trimmed = keyword.trim()
+        if (trimmed.isBlank()) return
+        searchHistoryDao.deleteSearchHistoryCaseInsensitive(userId, trimmed)
         val searchHistory = SearchHistoryEntity(
             userId = userId,
-            keyword = keyword.trim(),
+            keyword = trimmed,
             searchedAt = System.currentTimeMillis()
         )
         searchHistoryDao.insertSearchHistory(searchHistory)
+        searchHistoryDao.trimSearchHistory(userId, 4)
     }
 
     suspend fun removeSearchHistory(userId: Long, keyword: String) {
