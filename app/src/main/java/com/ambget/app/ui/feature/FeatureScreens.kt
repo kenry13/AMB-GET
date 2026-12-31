@@ -11,20 +11,7 @@ import com.ambget.app.ui.components.AmbOutlinedButton
 
 
 
-@Composable
-fun SearchScreen(onSearch: (String) -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-06: Pencarian", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Cari 'Kabel Fast Charging'", onClick = { onSearch("Kabel Fast Charging") }, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
+
 
 
 

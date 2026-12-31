@@ -13,6 +13,7 @@ import com.ambget.app.ui.feature.catalog.CatalogViewModel
 import com.ambget.app.ui.feature.category.CategoryViewModel
 import com.ambget.app.ui.feature.home.HomeViewModel
 import com.ambget.app.ui.feature.profile.ProfileViewModel
+import com.ambget.app.ui.feature.search.SearchViewModel
 
 object AppViewModelProvider {
     val Factory: ViewModelProvider.Factory = viewModelFactory {
@@ -58,6 +59,9 @@ object AppViewModelProvider {
                 sessionManager = ambGetApplication().container.sessionManager,
                 savedStateHandle = createSavedStateHandle()
             )
+        }
+        initializer {
+            SearchViewModel()
         }
     }
 }
