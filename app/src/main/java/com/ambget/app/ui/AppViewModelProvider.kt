@@ -12,6 +12,7 @@ import com.ambget.app.ui.feature.auth.SplashViewModel
 import com.ambget.app.ui.feature.cart.CartViewModel
 import com.ambget.app.ui.feature.catalog.CatalogViewModel
 import com.ambget.app.ui.feature.category.CategoryViewModel
+import com.ambget.app.ui.feature.checkout.CheckoutViewModel
 import com.ambget.app.ui.feature.detail.ProductDetailViewModel
 import com.ambget.app.ui.feature.home.HomeViewModel
 import com.ambget.app.ui.feature.profile.ProfileViewModel
@@ -88,6 +89,14 @@ object AppViewModelProvider {
             CartViewModel(
                 cartRepository = ambGetApplication().container.cartRepository,
                 productRepository = ambGetApplication().container.productRepository,
+                sessionManager = ambGetApplication().container.sessionManager
+            )
+        }
+        initializer {
+            CheckoutViewModel(
+                cartRepository = ambGetApplication().container.cartRepository,
+                productRepository = ambGetApplication().container.productRepository,
+                orderRepository = ambGetApplication().container.orderRepository,
                 sessionManager = ambGetApplication().container.sessionManager
             )
         }
