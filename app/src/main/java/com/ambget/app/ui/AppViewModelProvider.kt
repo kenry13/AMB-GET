@@ -11,6 +11,7 @@ import com.ambget.app.ui.feature.auth.RegisterViewModel
 import com.ambget.app.ui.feature.auth.SplashViewModel
 import com.ambget.app.ui.feature.catalog.CatalogViewModel
 import com.ambget.app.ui.feature.category.CategoryViewModel
+import com.ambget.app.ui.feature.detail.ProductDetailViewModel
 import com.ambget.app.ui.feature.home.HomeViewModel
 import com.ambget.app.ui.feature.profile.ProfileViewModel
 import com.ambget.app.ui.feature.search.SearchViewModel
@@ -64,6 +65,14 @@ object AppViewModelProvider {
             SearchViewModel(
                 searchRepository = ambGetApplication().container.searchRepository,
                 sessionManager = ambGetApplication().container.sessionManager
+            )
+        }
+        initializer {
+            ProductDetailViewModel(
+                productRepository = ambGetApplication().container.productRepository,
+                favoriteRepository = ambGetApplication().container.favoriteRepository,
+                sessionManager = ambGetApplication().container.sessionManager,
+                savedStateHandle = createSavedStateHandle()
             )
         }
     }
