@@ -1,6 +1,7 @@
 package com.ambget.app.ui
 
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -8,6 +9,7 @@ import com.ambget.app.AmbGetApplication
 import com.ambget.app.ui.feature.auth.LoginViewModel
 import com.ambget.app.ui.feature.auth.RegisterViewModel
 import com.ambget.app.ui.feature.auth.SplashViewModel
+import com.ambget.app.ui.feature.catalog.CatalogViewModel
 import com.ambget.app.ui.feature.category.CategoryViewModel
 import com.ambget.app.ui.feature.home.HomeViewModel
 import com.ambget.app.ui.feature.profile.ProfileViewModel
@@ -47,6 +49,14 @@ object AppViewModelProvider {
         initializer {
             CategoryViewModel(
                 productRepository = ambGetApplication().container.productRepository
+            )
+        }
+        initializer {
+            CatalogViewModel(
+                productRepository = ambGetApplication().container.productRepository,
+                favoriteRepository = ambGetApplication().container.favoriteRepository,
+                sessionManager = ambGetApplication().container.sessionManager,
+                savedStateHandle = createSavedStateHandle()
             )
         }
     }

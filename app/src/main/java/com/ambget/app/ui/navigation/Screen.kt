@@ -1,5 +1,6 @@
 package com.ambget.app.ui.navigation
 
+import android.net.Uri
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
@@ -25,7 +26,7 @@ sealed class Screen(val route: String) {
     object Catalog : Screen("catalog?categoryId={categoryId}&query={query}") {
         fun createRoute(categoryId: String? = null, query: String? = null): String {
             val catParam = if (categoryId != null) "categoryId=$categoryId" else ""
-            val queryParam = if (query != null) "query=$query" else ""
+            val queryParam = if (query != null) "query=${Uri.encode(query)}" else ""
             val params = listOf(catParam, queryParam).filter { it.isNotEmpty() }.joinToString("&")
             return if (params.isNotEmpty()) "catalog?$params" else "catalog"
         }

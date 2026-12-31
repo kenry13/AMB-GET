@@ -188,6 +188,151 @@ interface ProductDao {
         compatibilityId: Long? = null
     ): Flow<List<ProductEntity>>
 
+    @Query("""
+        SELECT DISTINCT p.*, (
+            SELECT pi.assetName FROM product_images pi 
+            WHERE pi.productId = p.id 
+            ORDER BY pi.sortOrder ASC 
+            LIMIT 1
+        ) AS assetName 
+        FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.id ASC
+    """)
+    fun getProductsFilteredWithImage(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductWithPrimaryImage>>
+
+    @Query("""
+        SELECT DISTINCT p.*, (
+            SELECT pi.assetName FROM product_images pi 
+            WHERE pi.productId = p.id 
+            ORDER BY pi.sortOrder ASC 
+            LIMIT 1
+        ) AS assetName 
+        FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.price ASC
+    """)
+    fun getProductsFilteredWithImageSortPriceAsc(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductWithPrimaryImage>>
+
+    @Query("""
+        SELECT DISTINCT p.*, (
+            SELECT pi.assetName FROM product_images pi 
+            WHERE pi.productId = p.id 
+            ORDER BY pi.sortOrder ASC 
+            LIMIT 1
+        ) AS assetName 
+        FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.price DESC
+    """)
+    fun getProductsFilteredWithImageSortPriceDesc(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductWithPrimaryImage>>
+
+    @Query("""
+        SELECT DISTINCT p.*, (
+            SELECT pi.assetName FROM product_images pi 
+            WHERE pi.productId = p.id 
+            ORDER BY pi.sortOrder ASC 
+            LIMIT 1
+        ) AS assetName 
+        FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.name ASC
+    """)
+    fun getProductsFilteredWithImageSortNameAsc(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductWithPrimaryImage>>
+
+    @Query("""
+        SELECT DISTINCT p.*, (
+            SELECT pi.assetName FROM product_images pi 
+            WHERE pi.productId = p.id 
+            ORDER BY pi.sortOrder ASC 
+            LIMIT 1
+        ) AS assetName 
+        FROM products p
+        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
+        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
+          AND (:minPrice IS NULL OR p.price >= :minPrice)
+          AND (:maxPrice IS NULL OR p.price <= :maxPrice)
+          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:query IS NULL OR :query = '' OR (
+              p.name LIKE '%' || :query || '%' OR
+              p.brand LIKE '%' || :query || '%' OR
+              c.name LIKE '%' || :query || '%'
+          ))
+        ORDER BY p.createdAt DESC
+    """)
+    fun getProductsFilteredWithImageSortNewest(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null
+    ): Flow<List<ProductWithPrimaryImage>>
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertCategory(category: CategoryEntity): Long
 
