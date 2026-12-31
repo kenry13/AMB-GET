@@ -23,6 +23,7 @@ import com.ambget.app.ui.feature.cart.CartScreen
 import com.ambget.app.ui.feature.catalog.CatalogScreen
 import com.ambget.app.ui.feature.category.CategoryScreen
 import com.ambget.app.ui.feature.checkout.CheckoutScreen
+import com.ambget.app.ui.feature.confirmation.OrderConfirmationScreen
 import com.ambget.app.ui.feature.detail.ProductDetailScreen
 import com.ambget.app.ui.feature.home.HomeScreen
 import com.ambget.app.ui.feature.profile.ProfileScreen
@@ -264,7 +265,11 @@ fun AmbNavHost(
             val orderId = backStackEntry.arguments?.getString("orderId")
             OrderConfirmationScreen(
                 orderId = orderId,
-                onViewOrders = { navController.navigate(Screen.OrderHistory.route) },
+                onViewOrders = {
+                    navController.navigate(Screen.OrderHistory.route) {
+                        popUpTo(Screen.Home.route) { inclusive = false }
+                    }
+                },
                 onBackToHome = {
                     navController.navigate(Screen.Home.route) {
                         popUpTo(Screen.Home.route) { inclusive = false }

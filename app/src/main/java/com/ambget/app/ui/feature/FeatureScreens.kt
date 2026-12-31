@@ -10,27 +10,6 @@ import com.ambget.app.ui.components.AmbPrimaryButton
 import com.ambget.app.ui.components.AmbOutlinedButton
 
 @Composable
-fun OrderConfirmationScreen(orderId: String? = null, onViewOrders: () -> Unit, onBackToHome: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-12: Konfirmasi Pesanan Berhasil", style = MaterialTheme.typography.headlineMedium)
-            if (orderId != null) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(text = "Order ID: $orderId", style = MaterialTheme.typography.bodyLarge)
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Lihat Riwayat Pesanan (P-14)", onClick = onViewOrders, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(8.dp))
-            AmbOutlinedButton(text = "Kembali ke Beranda (P-04)", onClick = onBackToHome, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
-
-@Composable
 fun OrderHistoryScreen(onNavigateToDetail: (String) -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
