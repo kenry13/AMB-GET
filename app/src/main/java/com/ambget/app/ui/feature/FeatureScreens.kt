@@ -9,20 +9,6 @@ import androidx.compose.ui.unit.dp
 import com.ambget.app.ui.components.AmbPrimaryButton
 import com.ambget.app.ui.components.AmbOutlinedButton
 
-@Composable
-fun ProductDetailScreen(productId: String, onNavigateToCart: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-09: Detail Produk (ID: $productId)", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Tambah ke Keranjang & Buka Keranjang (P-10)", onClick = onNavigateToCart, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
 
 @Composable
 fun CartScreen(onNavigateToCheckout: () -> Unit) {

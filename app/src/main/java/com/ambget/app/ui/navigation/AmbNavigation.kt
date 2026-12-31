@@ -21,6 +21,7 @@ import com.ambget.app.ui.feature.auth.RegisterScreen
 import com.ambget.app.ui.feature.auth.SplashScreen
 import com.ambget.app.ui.feature.catalog.CatalogScreen
 import com.ambget.app.ui.feature.category.CategoryScreen
+import com.ambget.app.ui.feature.detail.ProductDetailScreen
 import com.ambget.app.ui.feature.home.HomeScreen
 import com.ambget.app.ui.feature.profile.ProfileScreen
 import com.ambget.app.ui.feature.search.SearchScreen
@@ -219,7 +220,8 @@ fun AmbNavHost(
             val productId = backStackEntry.arguments?.getString("productId") ?: "1"
             ProductDetailScreen(
                 productId = productId,
-                onNavigateToCart = { navController.navigate(Screen.Cart.route) }
+                onNavigateToCart = { navController.navigate(Screen.Cart.route) },
+                onBack = { navController.popBackStack() }
             )
         }
         composable(Screen.Checkout.route) {

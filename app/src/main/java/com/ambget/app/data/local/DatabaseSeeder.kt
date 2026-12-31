@@ -78,7 +78,7 @@ object DatabaseSeeder {
                     isRecommended = true,
                     assetName = "produk_casing",
                     specs = listOf("Bahan" to "Silikon TPU & Microfiber", "Warna" to "Hitam", "Garansi" to "6 Bulan"),
-                    compatibilityIds = listOf(1, 6)
+                    compatibilityIds = listOf(6)
                 ),
                 ProductSeedData(
                     id = 2,
@@ -91,7 +91,7 @@ object DatabaseSeeder {
                     isRecommended = false,
                     assetName = "produk_casing",
                     specs = listOf("Bahan" to "Polikarbonat & TPU", "Fitur" to "Anti-Yellowing", "Ketahanan" to "Drop Protection"),
-                    compatibilityIds = listOf(1, 7)
+                    compatibilityIds = listOf(7)
                 ),
                 ProductSeedData(
                     id = 3,
@@ -117,7 +117,7 @@ object DatabaseSeeder {
                     isRecommended = false,
                     assetName = "produk_casing",
                     specs = listOf("Bahan" to "Hard PC Matte", "Fitur" to "Anti Sidik Jari", "Warna" to "Navy Blue"),
-                    compatibilityIds = listOf(1, 9)
+                    compatibilityIds = listOf(9)
                 ),
 
                 // Category 1: Charger & Adaptor (Products 5..8) -> categoryId = 1
@@ -363,7 +363,7 @@ object DatabaseSeeder {
                     isRecommended = false,
                     assetName = "produk_tempered_glass",
                     specs = listOf("Kekerasan" to "9H Hardness", "Lapisan" to "Oleophobic Anti-Fingerprint", "Kemasan" to "Isi 2 Pcs"),
-                    compatibilityIds = listOf(1, 6)
+                    compatibilityIds = listOf(6)
                 ),
                 ProductSeedData(
                     id = 23,
@@ -376,7 +376,7 @@ object DatabaseSeeder {
                     isRecommended = true,
                     assetName = "produk_tempered_glass",
                     specs = listOf("Tipe" to "Privacy Filter 28 Derajat", "Kekerasan" to "9H Tempered Glass", "Fitur" to "Case Friendly"),
-                    compatibilityIds = listOf(1, 7)
+                    compatibilityIds = listOf(7)
                 ),
                 ProductSeedData(
                     id = 24,
@@ -389,7 +389,7 @@ object DatabaseSeeder {
                     isRecommended = false,
                     assetName = "produk_tempered_glass",
                     specs = listOf("Material" to "TPU Hydrogel Film", "Fitur" to "Self-Healing Goresan", "Ketebalan" to "0.15mm Ultra Thin"),
-                    compatibilityIds = listOf(1, 8, 9, 10)
+                    compatibilityIds = listOf(8, 9, 10)
                 )
             )
 
