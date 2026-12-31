@@ -42,6 +42,7 @@ sealed class Screen(val route: String) {
     object OrderHistory : Screen("order_history")
     object OrderDetail : Screen("order_detail/{orderId}") {
         fun createRoute(orderId: String): String = "order_detail/$orderId"
+        fun createRoute(orderId: Long): String = "order_detail/$orderId"
     }
 }
 
