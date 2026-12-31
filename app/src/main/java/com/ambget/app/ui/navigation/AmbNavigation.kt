@@ -209,13 +209,7 @@ fun AmbNavHost(
                 categoryId = categoryId,
                 query = query,
                 onBack = { navController.popBackStack() },
-                onNavigateToFilter = { navController.navigate(Screen.FilterSheet.route) },
                 onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
-            )
-        }
-        composable(Screen.FilterSheet.route) {
-            FilterBottomSheetScreen(
-                onApplyFilter = { navController.popBackStack() }
             )
         }
         composable(

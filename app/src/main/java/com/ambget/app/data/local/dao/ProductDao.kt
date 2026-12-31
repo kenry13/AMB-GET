@@ -74,17 +74,22 @@ interface ProductDao {
     fun getAllCompatibilities(): Flow<List<CompatibilityEntity>>
 
     @Query("""
-        SELECT DISTINCT p.* FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        SELECT p.* FROM products p
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.id ASC
     """)
@@ -97,17 +102,22 @@ interface ProductDao {
     ): Flow<List<ProductEntity>>
 
     @Query("""
-        SELECT DISTINCT p.* FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        SELECT p.* FROM products p
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.price ASC
     """)
@@ -120,17 +130,22 @@ interface ProductDao {
     ): Flow<List<ProductEntity>>
 
     @Query("""
-        SELECT DISTINCT p.* FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        SELECT p.* FROM products p
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.price DESC
     """)
@@ -143,17 +158,22 @@ interface ProductDao {
     ): Flow<List<ProductEntity>>
 
     @Query("""
-        SELECT DISTINCT p.* FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        SELECT p.* FROM products p
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.name ASC
     """)
@@ -166,17 +186,22 @@ interface ProductDao {
     ): Flow<List<ProductEntity>>
 
     @Query("""
-        SELECT DISTINCT p.* FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
+        SELECT p.* FROM products p
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.createdAt DESC
     """)
@@ -189,23 +214,28 @@ interface ProductDao {
     ): Flow<List<ProductEntity>>
 
     @Query("""
-        SELECT DISTINCT p.*, (
+        SELECT p.*, (
             SELECT pi.assetName FROM product_images pi 
             WHERE pi.productId = p.id 
             ORDER BY pi.sortOrder ASC 
             LIMIT 1
         ) AS assetName 
         FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.id ASC
     """)
@@ -218,23 +248,28 @@ interface ProductDao {
     ): Flow<List<ProductWithPrimaryImage>>
 
     @Query("""
-        SELECT DISTINCT p.*, (
+        SELECT p.*, (
             SELECT pi.assetName FROM product_images pi 
             WHERE pi.productId = p.id 
             ORDER BY pi.sortOrder ASC 
             LIMIT 1
         ) AS assetName 
         FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.price ASC
     """)
@@ -247,23 +282,28 @@ interface ProductDao {
     ): Flow<List<ProductWithPrimaryImage>>
 
     @Query("""
-        SELECT DISTINCT p.*, (
+        SELECT p.*, (
             SELECT pi.assetName FROM product_images pi 
             WHERE pi.productId = p.id 
             ORDER BY pi.sortOrder ASC 
             LIMIT 1
         ) AS assetName 
         FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.price DESC
     """)
@@ -276,23 +316,28 @@ interface ProductDao {
     ): Flow<List<ProductWithPrimaryImage>>
 
     @Query("""
-        SELECT DISTINCT p.*, (
+        SELECT p.*, (
             SELECT pi.assetName FROM product_images pi 
             WHERE pi.productId = p.id 
             ORDER BY pi.sortOrder ASC 
             LIMIT 1
         ) AS assetName 
         FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.name ASC
     """)
@@ -305,23 +350,28 @@ interface ProductDao {
     ): Flow<List<ProductWithPrimaryImage>>
 
     @Query("""
-        SELECT DISTINCT p.*, (
+        SELECT p.*, (
             SELECT pi.assetName FROM product_images pi 
             WHERE pi.productId = p.id 
             ORDER BY pi.sortOrder ASC 
             LIMIT 1
         ) AS assetName 
         FROM products p
-        LEFT JOIN product_compatibilities pc ON p.id = pc.productId
-        LEFT JOIN compatibilities c ON pc.compatibilityId = c.id
         WHERE (:categoryId IS NULL OR p.categoryId = :categoryId)
           AND (:minPrice IS NULL OR p.price >= :minPrice)
           AND (:maxPrice IS NULL OR p.price <= :maxPrice)
-          AND (:compatibilityId IS NULL OR pc.compatibilityId = :compatibilityId)
+          AND (:compatibilityId IS NULL OR EXISTS (
+              SELECT 1 FROM product_compatibilities pc 
+              WHERE pc.productId = p.id AND pc.compatibilityId = :compatibilityId
+          ))
           AND (:query IS NULL OR :query = '' OR (
               p.name LIKE '%' || :query || '%' OR
               p.brand LIKE '%' || :query || '%' OR
-              c.name LIKE '%' || :query || '%'
+              EXISTS (
+                  SELECT 1 FROM product_compatibilities pc_q 
+                  JOIN compatibilities c_q ON pc_q.compatibilityId = c_q.id 
+                  WHERE pc_q.productId = p.id AND c_q.name LIKE '%' || :query || '%'
+              )
           ))
         ORDER BY p.createdAt DESC
     """)
