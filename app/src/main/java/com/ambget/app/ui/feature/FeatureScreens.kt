@@ -11,21 +11,6 @@ import com.ambget.app.ui.components.AmbOutlinedButton
 
 
 @Composable
-fun CartScreen(onNavigateToCheckout: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-10: Keranjang Belanja", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Checkout (P-11)", onClick = onNavigateToCheckout, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
-
-@Composable
 fun CheckoutScreen(onConfirmCheckout: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(

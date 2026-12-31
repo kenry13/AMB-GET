@@ -22,12 +22,28 @@ class CartRepository(private val cartDao: CartDao) {
         cartDao.getCartCount(userId)
 
     suspend fun addToCart(userId: Long, productId: Long, quantity: Int = 1) {
+        addToCart(userId, productId, quantity, Int.MAX_VALUE)
+    }
+
+    suspend fun addToCart(userId: Long, productId: Long, quantity: Int, stock: Int): Pair<Boolean, String> {
         val existingItem = cartDao.findCartItem(userId, productId)
+        val currentQty = existingItem?.quantity ?: 0
+        val targetQty = currentQty + quantity
+        val finalQty = minOf(targetQty, stock)
+        val isCapped = targetQty > stock
+
         if (existingItem != null) {
-            cartDao.updateQuantity(userId, productId, existingItem.quantity + quantity)
+            cartDao.updateQuantity(userId, productId, finalQty)
         } else {
-            cartDao.insertCartItem(CartItemEntity(userId = userId, productId = productId, quantity = quantity))
+            cartDao.insertCartItem(CartItemEntity(userId = userId, productId = productId, quantity = finalQty))
         }
+
+        val message = if (isCapped) {
+            "Jumlah dibatasi hingga stok maksimum ($stock)."
+        } else {
+            "Produk berhasil ditambahkan ke keranjang."
+        }
+        return Pair(isCapped, message)
     }
 
     suspend fun updateQuantity(userId: Long, productId: Long, quantity: Int) {

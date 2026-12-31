@@ -83,7 +83,7 @@ fun ProductDetailScreen(
                                 tint = if (uiState.isFavorite) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        IconButton(onClick = viewModel::addToCart) {
+                        IconButton(onClick = onNavigateToCart) {
                             Icon(
                                 painter = painterResource(id = R.drawable.ic_shopping_bag),
                                 contentDescription = "Keranjang",
