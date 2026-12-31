@@ -12,11 +12,16 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+
+data class ProfileUiState(
+    val isLoading: Boolean = true,
+    val user: UserEntity? = null,
+    val errorMessage: String? = null
+)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ProfileViewModel(
@@ -24,22 +29,50 @@ class ProfileViewModel(
     private val userRepository: UserRepository
 ) : ViewModel() {
 
-    private val _user = MutableStateFlow<UserEntity?>(null)
-    val user: StateFlow<UserEntity?> = _user.asStateFlow()
+    private val _uiState = MutableStateFlow(ProfileUiState())
+    val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
 
     private val _isLoggedOut = MutableSharedFlow<Boolean>()
     val isLoggedOut: SharedFlow<Boolean> = _isLoggedOut.asSharedFlow()
 
     init {
-        sessionManager.userId
-            .filterNotNull()
-            .flatMapLatest { userId ->
-                userRepository.getUserById(userId)
-            }
-            .onEach { userEntity ->
-                _user.value = userEntity
-            }
-            .launchIn(viewModelScope)
+        loadUser()
+    }
+
+    fun loadUser() {
+        viewModelScope.launch {
+            _uiState.value = ProfileUiState(isLoading = true)
+            sessionManager.userId
+                .flatMapLatest { userId ->
+                    if (userId != null) {
+                        userRepository.getUserById(userId)
+                    } else {
+                        flowOf(null)
+                    }
+                }
+                .catch { e ->
+                    _uiState.value = ProfileUiState(
+                        isLoading = false,
+                        user = null,
+                        errorMessage = e.message ?: "Gagal memuat data profil"
+                    )
+                }
+                .collect { userEntity ->
+                    if (userEntity != null) {
+                        _uiState.value = ProfileUiState(
+                            isLoading = false,
+                            user = userEntity,
+                            errorMessage = null
+                        )
+                    } else {
+                        _uiState.value = ProfileUiState(
+                            isLoading = false,
+                            user = null,
+                            errorMessage = "Data profil tidak ditemukan"
+                        )
+                    }
+                }
+        }
     }
 
     fun logout() {
