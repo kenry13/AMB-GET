@@ -9,24 +9,8 @@ import androidx.compose.ui.unit.dp
 import com.ambget.app.ui.components.AmbPrimaryButton
 import com.ambget.app.ui.components.AmbOutlinedButton
 
-
 @Composable
-fun CheckoutScreen(onConfirmCheckout: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-11: Checkout", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Konfirmasi Pesanan (P-12)", onClick = onConfirmCheckout, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
-
-@Composable
-fun OrderConfirmationScreen(onViewOrders: () -> Unit, onBackToHome: () -> Unit) {
+fun OrderConfirmationScreen(orderId: String? = null, onViewOrders: () -> Unit, onBackToHome: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
@@ -34,6 +18,10 @@ fun OrderConfirmationScreen(onViewOrders: () -> Unit, onBackToHome: () -> Unit) 
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(text = "P-12: Konfirmasi Pesanan Berhasil", style = MaterialTheme.typography.headlineMedium)
+            if (orderId != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(text = "Order ID: $orderId", style = MaterialTheme.typography.bodyLarge)
+            }
             Spacer(modifier = Modifier.height(16.dp))
             AmbPrimaryButton(text = "Lihat Riwayat Pesanan (P-14)", onClick = onViewOrders, modifier = Modifier.fillMaxWidth())
             Spacer(modifier = Modifier.height(8.dp))
@@ -41,7 +29,6 @@ fun OrderConfirmationScreen(onViewOrders: () -> Unit, onBackToHome: () -> Unit) 
         }
     }
 }
-
 
 @Composable
 fun OrderHistoryScreen(onNavigateToDetail: (String) -> Unit) {

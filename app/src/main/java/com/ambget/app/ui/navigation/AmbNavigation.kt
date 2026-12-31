@@ -22,6 +22,7 @@ import com.ambget.app.ui.feature.auth.SplashScreen
 import com.ambget.app.ui.feature.cart.CartScreen
 import com.ambget.app.ui.feature.catalog.CatalogScreen
 import com.ambget.app.ui.feature.category.CategoryScreen
+import com.ambget.app.ui.feature.checkout.CheckoutScreen
 import com.ambget.app.ui.feature.detail.ProductDetailScreen
 import com.ambget.app.ui.feature.home.HomeScreen
 import com.ambget.app.ui.feature.profile.ProfileScreen
@@ -248,15 +249,21 @@ fun AmbNavHost(
         }
         composable(Screen.Checkout.route) {
             CheckoutScreen(
-                onConfirmCheckout = {
-                    navController.navigate(Screen.OrderConfirmation.route) {
+                onConfirmCheckout = { orderId ->
+                    navController.navigate(Screen.OrderConfirmation.createRoute(orderId)) {
                         popUpTo(Screen.Checkout.route) { inclusive = true }
                     }
-                }
+                },
+                onBack = { navController.popBackStack() }
             )
         }
-        composable(Screen.OrderConfirmation.route) {
+        composable(
+            route = Screen.OrderConfirmation.route,
+            arguments = listOf(navArgument("orderId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val orderId = backStackEntry.arguments?.getString("orderId")
             OrderConfirmationScreen(
+                orderId = orderId,
                 onViewOrders = { navController.navigate(Screen.OrderHistory.route) },
                 onBackToHome = {
                     navController.navigate(Screen.Home.route) {

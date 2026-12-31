@@ -30,6 +30,9 @@ interface OrderDao {
     @Query("SELECT * FROM order_items WHERE orderId = :orderId")
     fun getOrderItemsByOrderId(orderId: Long): Flow<List<OrderItemEntity>>
 
+    @Query("SELECT COUNT(*) FROM orders WHERE orderNumber LIKE 'AMB-' || :year || '-%'")
+    suspend fun countOrdersForYear(year: Int): Int
+
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertOrder(order: OrderEntity): Long
 

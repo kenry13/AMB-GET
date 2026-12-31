@@ -35,7 +35,10 @@ sealed class Screen(val route: String) {
         fun createRoute(productId: String): String = "product_detail/$productId"
     }
     object Checkout : Screen("checkout")
-    object OrderConfirmation : Screen("order_confirmation")
+    object OrderConfirmation : Screen("order_confirmation/{orderId}") {
+        fun createRoute(orderId: Long): String = "order_confirmation/$orderId"
+        fun createRoute(orderId: String): String = "order_confirmation/$orderId"
+    }
     object OrderHistory : Screen("order_history")
     object OrderDetail : Screen("order_detail/{orderId}") {
         fun createRoute(orderId: String): String = "order_detail/$orderId"

@@ -57,6 +57,11 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
     }
 
     override val orderRepository: OrderRepository by lazy {
-        OrderRepository(database.orderDao())
+        OrderRepository(
+            orderDao = database.orderDao(),
+            cartDao = database.cartDao(),
+            productDao = database.productDao(),
+            database = database
+        )
     }
 }
