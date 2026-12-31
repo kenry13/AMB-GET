@@ -9,6 +9,7 @@ import com.ambget.app.AmbGetApplication
 import com.ambget.app.ui.feature.auth.LoginViewModel
 import com.ambget.app.ui.feature.auth.RegisterViewModel
 import com.ambget.app.ui.feature.auth.SplashViewModel
+import com.ambget.app.ui.feature.cart.CartViewModel
 import com.ambget.app.ui.feature.catalog.CatalogViewModel
 import com.ambget.app.ui.feature.category.CategoryViewModel
 import com.ambget.app.ui.feature.detail.ProductDetailViewModel
@@ -72,6 +73,7 @@ object AppViewModelProvider {
             ProductDetailViewModel(
                 productRepository = ambGetApplication().container.productRepository,
                 favoriteRepository = ambGetApplication().container.favoriteRepository,
+                cartRepository = ambGetApplication().container.cartRepository,
                 sessionManager = ambGetApplication().container.sessionManager,
                 savedStateHandle = createSavedStateHandle()
             )
@@ -79,6 +81,13 @@ object AppViewModelProvider {
         initializer {
             WishlistViewModel(
                 favoriteRepository = ambGetApplication().container.favoriteRepository,
+                sessionManager = ambGetApplication().container.sessionManager
+            )
+        }
+        initializer {
+            CartViewModel(
+                cartRepository = ambGetApplication().container.cartRepository,
+                productRepository = ambGetApplication().container.productRepository,
                 sessionManager = ambGetApplication().container.sessionManager
             )
         }

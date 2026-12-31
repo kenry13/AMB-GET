@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ambget.app.data.local.model.ProductWithDetails
+import com.ambget.app.data.repository.CartRepository
 import com.ambget.app.data.repository.FavoriteRepository
 import com.ambget.app.data.repository.ProductRepository
 import com.ambget.app.data.session.SessionManager
@@ -25,6 +26,7 @@ data class ProductDetailUiState(
 class ProductDetailViewModel(
     private val productRepository: ProductRepository,
     private val favoriteRepository: FavoriteRepository,
+    private val cartRepository: CartRepository,
     private val sessionManager: SessionManager,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -119,7 +121,20 @@ class ProductDetailViewModel(
     }
 
     fun addToCart() {
-        _snackbarMessage.value = "Fitur tambah ke keranjang belum tersedia (akan hadir di Task 19)"
+        viewModelScope.launch {
+            val userId = uiState.value.userId
+            if (userId != null) {
+                val productDetails = uiState.value.productWithDetails
+                if (productDetails != null) {
+                    val product = productDetails.product
+                    val qty = uiState.value.quantity
+                    val (_, msg) = cartRepository.addToCart(userId, product.id, qty, product.stock)
+                    _snackbarMessage.value = msg
+                }
+            } else {
+                _snackbarMessage.value = "Silakan masuk terlebih dahulu untuk menambahkan produk ke keranjang."
+            }
+        }
     }
 
     fun clearSnackbar() {

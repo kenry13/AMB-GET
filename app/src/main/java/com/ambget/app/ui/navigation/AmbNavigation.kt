@@ -19,6 +19,7 @@ import com.ambget.app.ui.feature.*
 import com.ambget.app.ui.feature.auth.LoginScreen
 import com.ambget.app.ui.feature.auth.RegisterScreen
 import com.ambget.app.ui.feature.auth.SplashScreen
+import com.ambget.app.ui.feature.cart.CartScreen
 import com.ambget.app.ui.feature.catalog.CatalogScreen
 import com.ambget.app.ui.feature.category.CategoryScreen
 import com.ambget.app.ui.feature.detail.ProductDetailScreen
@@ -72,6 +73,16 @@ fun AmbNavHost(
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
+    val navigateToCart: () -> Unit = {
+        navController.navigate(Screen.Cart.route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
     NavHost(
         navController = navController,
         startDestination = Screen.Splash.route,
@@ -138,7 +149,7 @@ fun AmbNavHost(
                 onNavigateToCategory = { navController.navigate(Screen.Category.route) },
                 onNavigateToCatalog = { catId, q -> navController.navigate(Screen.Catalog.createRoute(catId, q)) },
                 onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) },
-                onNavigateToCart = { navController.navigate(Screen.Cart.route) }
+                onNavigateToCart = navigateToCart
             )
         }
         composable(
@@ -176,7 +187,12 @@ fun AmbNavHost(
             popExitTransition = { fadeOut(animationSpec = tween(200)) }
         ) {
             CartScreen(
-                onNavigateToCheckout = { navController.navigate(Screen.Checkout.route) }
+                onNavigateToCheckout = { navController.navigate(Screen.Checkout.route) },
+                onNavigateToHome = {
+                    navController.navigate(Screen.Home.route) {
+                        popUpTo(Screen.Home.route) { inclusive = false }
+                    }
+                }
             )
         }
         composable(
@@ -226,7 +242,7 @@ fun AmbNavHost(
             val productId = backStackEntry.arguments?.getString("productId") ?: "1"
             ProductDetailScreen(
                 productId = productId,
-                onNavigateToCart = { navController.navigate(Screen.Cart.route) },
+                onNavigateToCart = navigateToCart,
                 onBack = { navController.popBackStack() }
             )
         }
