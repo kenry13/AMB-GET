@@ -23,6 +23,7 @@ import com.ambget.app.ui.feature.catalog.CatalogScreen
 import com.ambget.app.ui.feature.category.CategoryScreen
 import com.ambget.app.ui.feature.home.HomeScreen
 import com.ambget.app.ui.feature.profile.ProfileScreen
+import com.ambget.app.ui.feature.search.SearchScreen
 
 @Composable
 fun AmbBottomBar(
@@ -191,7 +192,8 @@ fun AmbNavHost(
         // Other screens
         composable(Screen.Search.route) {
             SearchScreen(
-                onSearch = { query -> navController.navigate(Screen.Catalog.createRoute(query = query)) }
+                onSearch = { query -> navController.navigate(Screen.Catalog.createRoute(query = query)) },
+                onBack = { navController.popBackStack() }
             )
         }
         composable(
