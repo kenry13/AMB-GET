@@ -31,7 +31,6 @@ sealed class Screen(val route: String) {
             return if (params.isNotEmpty()) "catalog?$params" else "catalog"
         }
     }
-    object FilterSheet : Screen("filter_sheet")
     object ProductDetail : Screen("product_detail/{productId}") {
         fun createRoute(productId: String): String = "product_detail/$productId"
     }

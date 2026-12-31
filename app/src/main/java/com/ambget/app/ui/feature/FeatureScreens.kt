@@ -9,27 +9,6 @@ import androidx.compose.ui.unit.dp
 import com.ambget.app.ui.components.AmbPrimaryButton
 import com.ambget.app.ui.components.AmbOutlinedButton
 
-
-
-
-
-
-
-@Composable
-fun FilterBottomSheetScreen(onApplyFilter: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-08: Filter & Urutkan (Bottom Sheet)", style = MaterialTheme.typography.titleLarge)
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Terapkan Filter", onClick = onApplyFilter, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
-
 @Composable
 fun ProductDetailScreen(productId: String, onNavigateToCart: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
