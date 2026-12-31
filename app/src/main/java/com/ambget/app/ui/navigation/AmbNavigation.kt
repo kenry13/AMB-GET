@@ -3,6 +3,8 @@ package com.ambget.app.ui.navigation
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,6 +19,7 @@ import com.ambget.app.ui.feature.*
 import com.ambget.app.ui.feature.auth.LoginScreen
 import com.ambget.app.ui.feature.auth.RegisterScreen
 import com.ambget.app.ui.feature.auth.SplashScreen
+import com.ambget.app.ui.feature.catalog.CatalogScreen
 import com.ambget.app.ui.feature.category.CategoryScreen
 import com.ambget.app.ui.feature.home.HomeScreen
 import com.ambget.app.ui.feature.profile.ProfileScreen
@@ -70,10 +73,12 @@ fun AmbNavHost(
         navController = navController,
         startDestination = Screen.Splash.route,
         modifier = modifier,
-        enterTransition = { fadeIn(animationSpec = tween(200)) },
-        exitTransition = { fadeOut(animationSpec = tween(200)) },
-        popEnterTransition = { fadeIn(animationSpec = tween(200)) },
-        popExitTransition = { fadeOut(animationSpec = tween(200)) }
+        enterTransition = { slideInHorizontally(initialOffsetX = { it }, animationSpec = tween(300)) + fadeIn(animationSpec = tween(300)) },
+        exitTransition = { slideOutHorizontally(targetOffsetX = { -it / 3 }, animationSpec = tween(300)) + fadeOut(animationSpec = tween(300)) },
+        popEnterTransition = { slideInHorizontally(initialOffsetX = { -it / 3 }, animationSpec = tween(300)) + fadeIn(animationSpec = tween(300)) },
+        popExitTransition = { slideOutHorizontally(targetOffsetX = { it }, animationSpec = tween(300)) + fadeOut(animationSpec = tween(300)) },
+        predictivePopEnterTransition = { slideInHorizontally(initialOffsetX = { -it }, animationSpec = tween(300)) + fadeIn(animationSpec = tween(300)) },
+        predictivePopExitTransition = { slideOutHorizontally(targetOffsetX = { it }, animationSpec = tween(300)) + fadeOut(animationSpec = tween(300)) }
     ) {
         composable(Screen.Splash.route) {
             SplashScreen(
@@ -117,8 +122,14 @@ fun AmbNavHost(
             )
         }
 
-        // Bottom Nav destinations
-        composable(Screen.Home.route) {
+        // Bottom Nav destinations (fade transition)
+        composable(
+            route = Screen.Home.route,
+            enterTransition = { fadeIn(animationSpec = tween(200)) },
+            exitTransition = { fadeOut(animationSpec = tween(200)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(200)) },
+            popExitTransition = { fadeOut(animationSpec = tween(200)) }
+        ) {
             HomeScreen(
                 onNavigateToSearch = { navController.navigate(Screen.Search.route) },
                 onNavigateToCategory = { navController.navigate(Screen.Category.route) },
@@ -127,22 +138,46 @@ fun AmbNavHost(
                 onNavigateToCart = { navController.navigate(Screen.Cart.route) }
             )
         }
-        composable(Screen.Category.route) {
+        composable(
+            route = Screen.Category.route,
+            enterTransition = { fadeIn(animationSpec = tween(200)) },
+            exitTransition = { fadeOut(animationSpec = tween(200)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(200)) },
+            popExitTransition = { fadeOut(animationSpec = tween(200)) }
+        ) {
             CategoryScreen(
                 onSelectCategory = { catId -> navController.navigate(Screen.Catalog.createRoute(categoryId = catId)) }
             )
         }
-        composable(Screen.Wishlist.route) {
+        composable(
+            route = Screen.Wishlist.route,
+            enterTransition = { fadeIn(animationSpec = tween(200)) },
+            exitTransition = { fadeOut(animationSpec = tween(200)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(200)) },
+            popExitTransition = { fadeOut(animationSpec = tween(200)) }
+        ) {
             WishlistScreen(
                 onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
             )
         }
-        composable(Screen.Cart.route) {
+        composable(
+            route = Screen.Cart.route,
+            enterTransition = { fadeIn(animationSpec = tween(200)) },
+            exitTransition = { fadeOut(animationSpec = tween(200)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(200)) },
+            popExitTransition = { fadeOut(animationSpec = tween(200)) }
+        ) {
             CartScreen(
                 onNavigateToCheckout = { navController.navigate(Screen.Checkout.route) }
             )
         }
-        composable(Screen.Profile.route) {
+        composable(
+            route = Screen.Profile.route,
+            enterTransition = { fadeIn(animationSpec = tween(200)) },
+            exitTransition = { fadeOut(animationSpec = tween(200)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(200)) },
+            popExitTransition = { fadeOut(animationSpec = tween(200)) }
+        ) {
             ProfileScreen(
                 onNavigateToOrderHistory = { navController.navigate(Screen.OrderHistory.route) },
                 onLogout = {
@@ -171,6 +206,7 @@ fun AmbNavHost(
             CatalogScreen(
                 categoryId = categoryId,
                 query = query,
+                onBack = { navController.popBackStack() },
                 onNavigateToFilter = { navController.navigate(Screen.FilterSheet.route) },
                 onNavigateToDetail = { prodId -> navController.navigate(Screen.ProductDetail.createRoute(prodId)) }
             )

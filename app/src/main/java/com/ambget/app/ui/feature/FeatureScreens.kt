@@ -26,29 +26,7 @@ fun SearchScreen(onSearch: (String) -> Unit) {
     }
 }
 
-@Composable
-fun CatalogScreen(
-    categoryId: String?,
-    query: String?,
-    onNavigateToFilter: () -> Unit,
-    onNavigateToDetail: (String) -> Unit
-) {
-    Surface(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(text = "P-07: Katalog Produk", style = MaterialTheme.typography.headlineMedium)
-            if (categoryId != null) Text(text = "Kategori: $categoryId")
-            if (query != null) Text(text = "Pencarian: $query")
-            Spacer(modifier = Modifier.height(16.dp))
-            AmbPrimaryButton(text = "Filter & Urutkan (P-08)", onClick = onNavigateToFilter, modifier = Modifier.fillMaxWidth())
-            Spacer(modifier = Modifier.height(8.dp))
-            AmbOutlinedButton(text = "Lihat Detail Produk 101 (P-09)", onClick = { onNavigateToDetail("101") }, modifier = Modifier.fillMaxWidth())
-        }
-    }
-}
+
 
 @Composable
 fun FilterBottomSheetScreen(onApplyFilter: () -> Unit) {

@@ -50,6 +50,23 @@ class ProductRepository(private val productDao: ProductDao) {
         }
     }
 
+    fun getProductsFilteredWithImage(
+        categoryId: Long? = null,
+        query: String? = null,
+        minPrice: Long? = null,
+        maxPrice: Long? = null,
+        compatibilityId: Long? = null,
+        sortBy: String? = null
+    ): Flow<List<ProductWithPrimaryImage>> {
+        return when (sortBy) {
+            "PRICE_ASC" -> productDao.getProductsFilteredWithImageSortPriceAsc(categoryId, query, minPrice, maxPrice, compatibilityId)
+            "PRICE_DESC" -> productDao.getProductsFilteredWithImageSortPriceDesc(categoryId, query, minPrice, maxPrice, compatibilityId)
+            "NAME_ASC" -> productDao.getProductsFilteredWithImageSortNameAsc(categoryId, query, minPrice, maxPrice, compatibilityId)
+            "NEWEST" -> productDao.getProductsFilteredWithImageSortNewest(categoryId, query, minPrice, maxPrice, compatibilityId)
+            else -> productDao.getProductsFilteredWithImage(categoryId, query, minPrice, maxPrice, compatibilityId)
+        }
+    }
+
     suspend fun updateProductStock(productId: Long, newStock: Int) =
         productDao.updateProductStock(productId, newStock)
 }
