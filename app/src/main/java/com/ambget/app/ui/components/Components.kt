@@ -151,7 +151,7 @@ fun ProductCard(
                     )
                     IconButton(
                         onClick = onFavoriteClick,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(48.dp)
                     ) {
                         Icon(
                             imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,

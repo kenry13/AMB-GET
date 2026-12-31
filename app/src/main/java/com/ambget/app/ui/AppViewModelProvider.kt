@@ -15,6 +15,7 @@ import com.ambget.app.ui.feature.detail.ProductDetailViewModel
 import com.ambget.app.ui.feature.home.HomeViewModel
 import com.ambget.app.ui.feature.profile.ProfileViewModel
 import com.ambget.app.ui.feature.search.SearchViewModel
+import com.ambget.app.ui.feature.wishlist.WishlistViewModel
 
 object AppViewModelProvider {
     val Factory: ViewModelProvider.Factory = viewModelFactory {
@@ -73,6 +74,12 @@ object AppViewModelProvider {
                 favoriteRepository = ambGetApplication().container.favoriteRepository,
                 sessionManager = ambGetApplication().container.sessionManager,
                 savedStateHandle = createSavedStateHandle()
+            )
+        }
+        initializer {
+            WishlistViewModel(
+                favoriteRepository = ambGetApplication().container.favoriteRepository,
+                sessionManager = ambGetApplication().container.sessionManager
             )
         }
     }
