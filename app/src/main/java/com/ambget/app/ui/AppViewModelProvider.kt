@@ -61,7 +61,10 @@ object AppViewModelProvider {
             )
         }
         initializer {
-            SearchViewModel()
+            SearchViewModel(
+                searchRepository = ambGetApplication().container.searchRepository,
+                sessionManager = ambGetApplication().container.sessionManager
+            )
         }
     }
 }
